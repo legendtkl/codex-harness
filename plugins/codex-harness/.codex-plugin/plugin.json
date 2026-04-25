@@ -1,7 +1,7 @@
 {
   "name": "codex-harness",
   "version": "0.1.0",
-  "description": "Namespaced harness commands for long-running Codex work.",
+  "description": "Namespaced harness commands for long-running Codex work and Git handoff flows.",
   "author": {
     "name": "Codex Harness Maintainers",
     "email": "noreply@example.com",
@@ -14,6 +14,9 @@
     "codex",
     "harness",
     "loop",
+    "git",
+    "commit",
+    "pull-request",
     "slash-command",
     "automation",
     "long-horizon",
@@ -22,20 +25,23 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Codex Harness",
-    "shortDescription": "Use /codex-harness:loop for stateful long-running work.",
-    "longDescription": "Codex Harness adds namespaced slash commands for long-running Codex work. The loop command clarifies underspecified requests, keeps state outside the chat context, delegates bounded work to subagents when available, and stops only on explicit success, blocker, budget, or user steering conditions.",
+    "shortDescription": "Use /codex-harness commands for stateful work and Git handoff flows.",
+    "longDescription": "Codex Harness adds namespaced slash commands for long-running Codex work and common Git handoff flows. The loop command clarifies underspecified requests, keeps state outside the chat context, delegates bounded work to subagents when available, and stops only on explicit success, blocker, budget, or user steering conditions. The Git commands inspect the worktree, commit changes, push branches, and create pull requests with conservative safety checks.",
     "developerName": "Codex Harness Maintainers",
     "category": "Productivity",
     "capabilities": [
       "Automation",
       "Write",
       "Review",
+      "Git",
       "Subagents"
     ],
     "defaultPrompt": [
       "/codex-harness:loop every 5m check the build",
       "/codex-harness:loop implement the next milestone",
-      "/codex-harness:loop status"
+      "/codex-harness:commit",
+      "/codex-harness:commit-push",
+      "/codex-harness:commit-pr"
     ],
     "brandColor": "#2563EB"
   }

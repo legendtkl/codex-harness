@@ -1,12 +1,20 @@
 # Codex Harness
 
-Codex Harness organizes long-running Codex workflows under a namespaced command family. The first command is a Claude Code-style loop entry point:
+Codex Harness organizes long-running Codex workflows and Git handoff flows under a namespaced command family. The first command is a Claude Code-style loop entry point:
 
 ```text
 /codex-harness:loop [interval] [goal]
 ```
 
-The command runs inside the Codex terminal session instead of through an external wrapper script. It keeps durable state in project files, asks clarifying questions before starting when the goal is underspecified, and uses subagents for bounded side work when available and appropriate.
+It also includes Git handoff commands:
+
+```text
+/codex-harness:commit [commit message or instructions]
+/codex-harness:commit-push [commit message or instructions]
+/codex-harness:commit-pr [commit message or PR instructions]
+```
+
+These commands run inside the Codex terminal session instead of through an external wrapper script. The loop command keeps durable state in project files, asks clarifying questions before starting when the goal is underspecified, and uses subagents for bounded side work when available and appropriate.
 
 ## Installation
 
@@ -40,15 +48,26 @@ Install this marketplace, then invoke the command in Codex:
 /codex-harness:loop every 30s check whether the deployment is healthy
 /codex-harness:loop status
 /codex-harness:loop stop
+/codex-harness:commit
+/codex-harness:commit-push feat: add billing export
+/codex-harness:commit-pr open a draft PR against main
 ```
 
-This plugin intentionally uses the namespaced form so future commands can live beside it, for example `/codex-harness:status`, `/codex-harness:review`, or `/codex-harness:init`.
+This plugin intentionally uses the namespaced form so commands can live beside each other, for example `/codex-harness:status`, `/codex-harness:review`, or `/codex-harness:init`.
 
 Good loop requests include the goal, target, stop condition, verification signal, pacing or budget, and safety boundaries. For example:
 
 ```text
 /codex-harness:loop every 5m monitor staging until the health check is green twice in a row; use the staging health URL, do not write to production, and stop after 6 rounds if it is still failing
 ```
+
+The Git commands share a conservative flow:
+
+- inspect status, branch, remotes, staged diffs, and unstaged diffs before acting
+- stage intended changes and create a non-interactive commit
+- push only to a clear upstream or `origin` target
+- create pull requests with `gh` when available
+- stop when scope, base branch, remote target, credentials, or generated/secret files are ambiguous
 
 ## State Layout
 
@@ -95,6 +114,8 @@ When another agent handles `/codex-harness:loop`, it should:
 - require concrete proof before declaring completion
 - stop for destructive or production-impacting actions unless the user explicitly confirmed them
 - avoid writing secrets or private data into `.codex/loop/` or final output
+
+When handling `/codex-harness:commit`, `/codex-harness:commit-push`, or `/codex-harness:commit-pr`, agents should inspect before acting, keep user work intact, avoid force-pushes and history rewrites unless explicitly requested, and report the commit SHA, push target, and PR URL when available.
 
 ## Design Notes
 
