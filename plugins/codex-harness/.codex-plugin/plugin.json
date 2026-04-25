@@ -1,0 +1,42 @@
+{
+  "name": "codex-harness",
+  "version": "0.1.0",
+  "description": "Namespaced harness commands for long-running Codex work.",
+  "author": {
+    "name": "Codex Harness Maintainers",
+    "email": "noreply@example.com",
+    "url": "https://developers.openai.com/codex/"
+  },
+  "homepage": "https://developers.openai.com/codex/noninteractive",
+  "repository": "https://github.com/openai/codex",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "harness",
+    "loop",
+    "slash-command",
+    "automation",
+    "long-horizon",
+    "subagents"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Harness",
+    "shortDescription": "Use /codex-harness:loop for stateful long-running work.",
+    "longDescription": "Codex Harness adds namespaced slash commands for long-running Codex work. The loop command clarifies underspecified requests, keeps state outside the chat context, delegates bounded work to subagents when available, and stops only on explicit success, blocker, budget, or user steering conditions.",
+    "developerName": "Codex Harness Maintainers",
+    "category": "Productivity",
+    "capabilities": [
+      "Automation",
+      "Write",
+      "Review",
+      "Subagents"
+    ],
+    "defaultPrompt": [
+      "/codex-harness:loop every 5m check the build",
+      "/codex-harness:loop implement the next milestone",
+      "/codex-harness:loop status"
+    ],
+    "brandColor": "#2563EB"
+  }
+}
