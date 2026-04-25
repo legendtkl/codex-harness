@@ -7,8 +7,8 @@
     "email": "noreply@example.com",
     "url": "https://developers.openai.com/codex/"
   },
-  "homepage": "https://developers.openai.com/codex/noninteractive",
-  "repository": "https://github.com/openai/codex",
+  "homepage": "https://github.com/legendtkl/codex-harness",
+  "repository": "https://github.com/legendtkl/codex-harness",
   "license": "MIT",
   "keywords": [
     "codex",
